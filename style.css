@@ -1,0 +1,1164 @@
+/* ================================================
+   MUBTASIM FUAD KHAN — PORTFOLIO CSS
+   Theme: Dark Futuristic / Techy
+   
+   CSS er structure:
+   1. CSS Variables (color/font system)
+   2. Reset & Base styles
+   3. Reusable components (btn, section-header)
+   4. Navbar
+   5. Hero Section
+   6. About Section
+   7. Skills Section
+   8. Projects Section
+   9. Contact Section
+   10. Footer
+   11. Animations
+   12. Responsive (Mobile)
+================================================ */
+
+
+/* ================================================
+   1. CSS VARIABLES (Custom Properties)
+   
+   Concept: Ekta jagay color/font define koro,
+   shob jagay use koro. Change lagले শুধু এখানে
+   change korলে সব automatically update hobe!
+   
+   Syntax: --variable-name: value;
+   Use: var(--variable-name)
+================================================ */
+:root {
+  /* :root = <html> element — highest scope */
+
+  /* === COLOR PALETTE === */
+  --bg-primary: #050a13;        /* Main background — deep space black */
+  --bg-secondary: #0a1628;      /* Card/section bg — slightly lighter */
+  --bg-card: #0d1f38;           /* Card background */
+
+  --accent-cyan: #00d4ff;       /* Primary accent — electric cyan */
+  --accent-blue: #0066ff;       /* Secondary accent — deep blue */
+  --accent-glow: #00d4ff33;     /* Cyan with 20% opacity (glow effect) */
+
+  --text-primary: #e8f4f8;      /* Main text — almost white */
+  --text-secondary: #7a9bb5;    /* Muted text — blue-grey */
+  --text-muted: #3d5a73;        /* Very muted — placeholder, labels */
+
+  --border-color: #1a3a5c;      /* Subtle border */
+  --border-glow: #00d4ff44;     /* Glowing border */
+
+  /* === TYPOGRAPHY === */
+  --font-display: 'Orbitron', monospace;   /* Headings — futuristic */
+  --font-body: 'Inter', sans-serif;         /* Body text — clean */
+
+  /* === SPACING SYSTEM === */
+  /* Consistent spacing = professional look */
+  --space-xs: 0.5rem;    /*  8px */
+  --space-sm: 1rem;      /* 16px */
+  --space-md: 1.5rem;    /* 24px */
+  --space-lg: 2rem;      /* 32px */
+  --space-xl: 3rem;      /* 48px */
+  --space-2xl: 5rem;     /* 80px */
+
+  /* === EFFECTS === */
+  --border-radius: 8px;
+  --transition: all 0.3s ease;
+  /* 
+    transition: property duration timing-function
+    "all" = sob property animate hobe
+    "0.3s" = 300 millisecond
+    "ease" = slow start, fast middle, slow end
+  */
+
+  --shadow-card: 0 4px 24px rgba(0, 212, 255, 0.08);
+  --shadow-glow: 0 0 20px rgba(0, 212, 255, 0.3);
+  /*
+    box-shadow: x-offset y-offset blur spread color
+    rgba(r, g, b, alpha) — alpha = 0 (transparent) to 1 (solid)
+  */
+}
+
+
+/* ================================================
+   2. RESET & BASE STYLES
+   
+   Browser default styles remove kora —
+   Different browsers alag alag default dey,
+   Reset korле sob browser same dekhay
+================================================ */
+
+/* Universal selector — sob element e apply hobe */
+*, *::before, *::after {
+  margin: 0;          /* Browser default margin remove */
+  padding: 0;         /* Browser default padding remove */
+  box-sizing: border-box;
+  /*
+    box-sizing: border-box → VERY IMPORTANT!
+    Default (content-box): width = content only
+    border-box: width = content + padding + border
+    border-box use korলে layout math simple hoy
+  */
+}
+
+html {
+  scroll-behavior: smooth;
+  /*
+    Navbar link click korলে smoothly scroll hobe
+    instead of instantly jumping
+  */
+  font-size: 16px; /* Base font size — rem unit etar relative */
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.7;
+  /*
+    line-height: 1.7 → Line er height font-size er 1.7x
+    Readability improve kore
+  */
+  overflow-x: hidden;
+  /* Horizontal scroll bar hide koro */
+}
+
+/* Links er default style remove */
+a {
+  text-decoration: none; /* Underline remove */
+  color: inherit;        /* Parent er color inherit korbe */
+}
+
+/* List style remove */
+ul, ol {
+  list-style: none;
+}
+
+/* Images responsive banao */
+img {
+  max-width: 100%;  /* Parent er width er beshi hobe na */
+  display: block;   /* Inline theke block — bottom gap remove */
+}
+
+/* Selection color customize */
+::selection {
+  background: var(--accent-cyan);
+  color: var(--bg-primary);
+}
+
+/* Scrollbar custom style (Chrome/Edge) */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--accent-cyan);
+  border-radius: 3px;
+}
+
+
+/* ================================================
+   3. REUSABLE COMPONENTS
+   
+   Concept: DRY — Don't Repeat Yourself
+   Ekbar define koro, baar baar use koro
+================================================ */
+
+/* --- Buttons --- */
+.btn {
+  /* Base button style — shob button e common */
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: 0.75rem 1.75rem;
+  border-radius: var(--border-radius);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: var(--transition);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.btn-primary {
+  /* Main CTA button */
+  background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue));
+  /*
+    linear-gradient(direction, color1, color2)
+    135deg = diagonal (top-left to bottom-right)
+  */
+  color: var(--bg-primary);
+}
+
+.btn-primary:hover {
+  /*
+    :hover → Mouse er upore ashtে activate hoy (pseudo-class)
+    Interaction feedback dey user ke
+  */
+  transform: translateY(-3px);
+  /* Upore 3px move kore — "lift" effect */
+  box-shadow: var(--shadow-glow);
+}
+
+.btn-secondary {
+  /* Outline button */
+  background: transparent;
+  color: var(--accent-cyan);
+  border: 1px solid var(--accent-cyan);
+}
+
+.btn-secondary:hover {
+  background: var(--accent-glow);
+  transform: translateY(-3px);
+}
+
+/* --- Section Header (reusable pattern) --- */
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  margin-bottom: var(--space-xl);
+}
+
+.section-number {
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  color: var(--accent-cyan);
+  letter-spacing: 0.2em;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  /*
+    clamp(min, preferred, max)
+    min: 1.5rem — choto screen e
+    preferred: 3vw — viewport width er 3%
+    max: 2rem — boro screen e
+    = Automatically responsive!
+  */
+  color: var(--text-primary);
+  letter-spacing: 0.1em;
+}
+
+.section-line {
+  /* Decorative line after title */
+  flex: 1;           /* Available space fill korbe */
+  height: 1px;
+  background: linear-gradient(90deg, var(--accent-cyan), transparent);
+}
+
+/* Highlight text */
+.highlight {
+  color: var(--accent-cyan);
+}
+
+/* Section common padding */
+section {
+  padding: var(--space-2xl) var(--space-lg);
+  max-width: 1100px;
+  margin: 0 auto;
+  /* margin: 0 auto → Horizontally center kore */
+}
+
+
+/* ================================================
+   4. NAVBAR
+================================================ */
+.navbar {
+  position: fixed;
+  /*
+    fixed → Scroll korলেও same jagay thake
+    (relative/absolute/fixed/sticky — 4 types of positioning)
+  */
+  top: 0;
+  left: 0;
+  right: 0;
+  /* Stretch full width */
+
+  display: flex;
+  justify-content: space-between; /* Logo left, links right */
+  align-items: center;            /* Vertically center */
+  padding: var(--space-sm) var(--space-xl);
+
+  background: rgba(5, 10, 19, 0.85);
+  /* rgba — semi-transparent background */
+  backdrop-filter: blur(12px);
+  /* Glass morphism effect — background blur */
+  -webkit-backdrop-filter: blur(12px); /* Safari support */
+
+  border-bottom: 1px solid var(--border-color);
+  z-index: 1000;
+  /* z-index → Stack order. Higher = upore thakbe */
+  transition: var(--transition);
+}
+
+/* JS diye "scrolled" class add korbo — navbar shrink hobe */
+.navbar.scrolled {
+  padding: 0.6rem var(--space-xl);
+  border-bottom-color: var(--border-glow);
+  box-shadow: 0 4px 30px rgba(0, 212, 255, 0.1);
+}
+
+.logo-text {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 900;
+  color: var(--accent-cyan);
+  letter-spacing: 0.2em;
+  text-shadow: 0 0 20px var(--accent-cyan);
+  /* text-shadow: x y blur color — Glow effect */
+}
+
+.nav-links {
+  display: flex;
+  gap: var(--space-lg);
+}
+
+.nav-link {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  position: relative;
+  transition: var(--transition);
+}
+
+/* Hover underline animation */
+.nav-link::after {
+  /*
+    ::after → Pseudo-element
+    element er pore ekta virtual element create kore
+    Content add na kore pure CSS decorations banate use kori
+  */
+  content: '';           /* Required — empty hলেও lagbe */
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;             /* Shuru te width 0 */
+  height: 2px;
+  background: var(--accent-cyan);
+  transition: width 0.3s ease; /* Width animate hobe */
+}
+
+.nav-link:hover {
+  color: var(--accent-cyan);
+}
+
+.nav-link:hover::after {
+  width: 100%; /* Hover e full width hobe — underline effect */
+}
+
+/* Hamburger menu (mobile only) */
+.hamburger {
+  display: none; /* Desktop e hide */
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 5px;
+}
+
+.hamburger span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--accent-cyan);
+  transition: var(--transition);
+  border-radius: 2px;
+}
+
+
+/* ================================================
+   5. HERO SECTION
+================================================ */
+.hero-section {
+  /* Override section padding for full screen */
+  min-height: 100vh;
+  /*
+    100vh = 100% of viewport height
+    vh = viewport height unit
+    vw = viewport width unit
+  */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  padding-top: 80px; /* Navbar height compensate */
+  max-width: 100%; /* Full width override */
+  overflow: hidden;
+}
+
+/* Animated background particles container */
+.hero-particles {
+  position: absolute; /* Parent (hero) relative e position */
+  inset: 0; /* top:0 right:0 bottom:0 left:0 shorthand */
+  overflow: hidden;
+  pointer-events: none; /* Click events ignore korbe */
+}
+
+/* Individual particle dots (JS diye generate korbo) */
+.particle {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: var(--accent-cyan);
+  border-radius: 50%; /* Circle */
+  animation: float-particle linear infinite;
+  opacity: 0;
+}
+
+.hero-content {
+  position: relative; /* Particles er upore */
+  z-index: 1;
+  max-width: 800px;
+  padding: var(--space-lg);
+}
+
+.hero-greeting {
+  font-size: 1rem;
+  color: var(--accent-cyan);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  margin-bottom: var(--space-sm);
+  animation: fadeInDown 0.8s ease forwards;
+}
+
+.hero-name {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 7vw, 5rem);
+  font-weight: 900;
+  line-height: 1.1;
+  margin-bottom: var(--space-md);
+  animation: fadeInDown 0.8s ease 0.2s forwards;
+  opacity: 0; /* Initially hidden — animation e visible hobe */
+}
+
+.name-first {
+  display: block;
+  color: var(--text-primary);
+}
+
+.name-last {
+  display: block;
+  /* Gradient text effect */
+  background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  /*
+    Gradient text trick:
+    1. background e gradient set koro
+    2. background-clip: text → background শুধু text area cover korbe
+    3. text fill transparent → background show hobe
+  */
+}
+
+.hero-role {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  font-family: var(--font-display);
+  font-size: clamp(0.9rem, 2vw, 1.1rem);
+  color: var(--text-secondary);
+  margin-bottom: var(--space-md);
+  animation: fadeInDown 0.8s ease 0.4s forwards;
+  opacity: 0;
+}
+
+.role-prefix {
+  color: var(--accent-cyan);
+}
+
+.role-text {
+  color: var(--accent-cyan);
+  min-width: 200px; /* Width fix — typing animation e layout shift na hok */
+  text-align: left;
+}
+
+/* Blinking cursor */
+.cursor {
+  color: var(--accent-cyan);
+  animation: blink 1s step-end infinite;
+  /*
+    step-end → Smooth noy, sudden jump
+    Perfect for cursor blink
+  */
+}
+
+.hero-bio {
+  max-width: 500px;
+  margin: 0 auto var(--space-lg);
+  color: var(--text-secondary);
+  font-size: 1rem;
+  line-height: 1.8;
+  animation: fadeInDown 0.8s ease 0.6s forwards;
+  opacity: 0;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: var(--space-md);
+  justify-content: center;
+  flex-wrap: wrap; /* Small screen e wrap hobe */
+  margin-bottom: var(--space-lg);
+  animation: fadeInDown 0.8s ease 0.8s forwards;
+  opacity: 0;
+}
+
+/* Social Links */
+.social-links {
+  display: flex;
+  gap: var(--space-md);
+  justify-content: center;
+  animation: fadeInDown 0.8s ease 1s forwards;
+  opacity: 0;
+}
+
+.social-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  transition: var(--transition);
+}
+
+.social-link:hover {
+  color: var(--accent-cyan);
+  border-color: var(--accent-cyan);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-glow);
+}
+
+/* Scroll Indicator */
+.scroll-indicator {
+  position: absolute;
+  bottom: var(--space-lg);
+  left: 50%;
+  transform: translateX(-50%); /* Horizontally center */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xs);
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  animation: fadeIn 1s ease 1.5s forwards;
+  opacity: 0;
+}
+
+.scroll-arrow {
+  width: 20px;
+  height: 20px;
+  border-right: 2px solid var(--text-muted);
+  border-bottom: 2px solid var(--text-muted);
+  transform: rotate(45deg);
+  animation: bounce-arrow 1.5s ease infinite;
+}
+
+
+/* ================================================
+   6. ABOUT SECTION
+================================================ */
+.about-section {
+  border-top: 1px solid var(--border-color);
+}
+
+.about-container {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  /*
+    CSS Grid — 2 column layout
+    1fr = 1 fraction
+    2fr = 2 fraction
+    Total: 1+2=3 parts. Left 1/3, Right 2/3
+  */
+  gap: var(--space-2xl);
+  align-items: center;
+}
+
+/* Profile Image */
+.about-image {
+  display: flex;
+  justify-content: center;
+}
+
+.image-wrapper {
+  position: relative;
+  width: 250px;
+  height: 250px;
+}
+
+.profile-placeholder {
+  width: 100%;
+  height: 100%;
+  border-radius: 16px;
+  background: var(--bg-card);
+  border: 2px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  font-weight: 900;
+  color: var(--accent-cyan);
+}
+
+/* Animated border decoration */
+.profile-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;     /* Photo crop হবে না, fit হবে */
+    border-radius: 16px;   /* Rounded corner */
+}
+
+.about-subtitle {
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin-bottom: var(--space-md);
+  line-height: 1.5;
+}
+
+.about-text p {
+  color: var(--text-secondary);
+  margin-bottom: var(--space-md);
+  line-height: 1.8;
+}
+
+.about-text strong {
+  color: var(--text-primary);
+}
+
+/* Info grid */
+.about-info {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-sm);
+  margin: var(--space-lg) 0;
+}
+
+.info-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: var(--space-sm);
+  background: var(--bg-card);
+  border-radius: var(--border-radius);
+  border: 1px solid var(--border-color);
+  transition: var(--transition);
+}
+
+.info-item:hover {
+  border-color: var(--accent-cyan);
+  transform: translateY(-2px);
+}
+
+.info-label {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  letter-spacing: 0.1em;
+}
+
+.info-value {
+  font-size: 0.9rem;
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+
+/* ================================================
+   7. SKILLS SECTION
+================================================ */
+.skills-section {
+  background: var(--bg-secondary);
+  max-width: 100%;
+  border-top: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.skills-section > * {
+  max-width: 1100px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.skills-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  /*
+    auto-fit → Available space e fit kore
+    minmax(300px, 1fr) → Min 300px, max 1fr
+    = Automatically responsive column layout!
+  */
+  gap: var(--space-lg);
+}
+
+.skill-category {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: var(--space-lg);
+  transition: var(--transition);
+}
+
+.skill-category:hover {
+  border-color: var(--border-glow);
+  box-shadow: var(--shadow-card);
+}
+
+.category-title {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: var(--space-md);
+  color: var(--text-primary);
+  letter-spacing: 0.05em;
+}
+
+.skill-tags {
+  display: flex;
+  flex-wrap: wrap; /* Overflow korলে next line e jay */
+  gap: var(--space-xs);
+}
+
+.skill-tag {
+  padding: 0.4rem 0.9rem;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 100px; /* Pill shape */
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  transition: var(--transition);
+  cursor: default;
+}
+
+.skill-tag:hover {
+  background: var(--accent-glow);
+  border-color: var(--accent-cyan);
+  color: var(--accent-cyan);
+  transform: translateY(-2px);
+}
+
+
+/* ================================================
+   8. PROJECTS SECTION
+================================================ */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--space-lg);
+}
+
+.project-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: var(--space-lg);
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Top glow line decoration */
+.project-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent-cyan), var(--accent-blue));
+  transform: scaleX(0); /* Initially hidden */
+  transition: transform 0.3s ease;
+  transform-origin: left;
+}
+
+.project-card:hover::before {
+  transform: scaleX(1); /* Hover e full width show hobe */
+}
+
+.project-card:hover {
+  border-color: var(--border-glow);
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-card);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-md);
+}
+
+.project-icon {
+  font-size: 2rem;
+}
+
+.card-links {
+  display: flex;
+  gap: var(--space-sm);
+}
+
+.card-link {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-weight: 500;
+  transition: var(--transition);
+  letter-spacing: 0.05em;
+}
+
+.card-link:hover {
+  color: var(--accent-cyan);
+}
+
+.project-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: var(--space-sm);
+  color: var(--text-primary);
+}
+
+.project-desc {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  margin-bottom: var(--space-md);
+}
+
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+
+.project-tag {
+  padding: 0.25rem 0.7rem;
+  background: var(--accent-glow);
+  border: 1px solid var(--border-glow);
+  border-radius: 100px;
+  font-size: 0.75rem;
+  color: var(--accent-cyan);
+}
+
+
+/* ================================================
+   9. CONTACT SECTION
+================================================ */
+.contact-section {
+  border-top: 1px solid var(--border-color);
+}
+
+.contact-tagline {
+  text-align: center;
+  font-size: 1.1rem;
+  color: var(--text-secondary);
+  margin-bottom: var(--space-xl);
+  max-width: 500px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.contact-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--space-md);
+  margin-bottom: var(--space-xl);
+}
+
+.contact-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-lg);
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  text-align: center;
+  transition: var(--transition);
+}
+
+.contact-card:hover {
+  border-color: var(--border-glow);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-card);
+}
+
+.contact-icon {
+  font-size: 1.8rem;
+}
+
+.contact-label {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.contact-value {
+  font-size: 0.9rem;
+  color: var(--accent-cyan);
+  font-weight: 500;
+  transition: var(--transition);
+}
+
+.contact-value:hover {
+  text-shadow: 0 0 10px var(--accent-cyan);
+}
+
+/* Contact Form */
+.contact-form {
+  max-width: 600px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.form-group label {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  letter-spacing: 0.05em;
+}
+
+.form-input {
+  padding: 0.9rem 1rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  transition: var(--transition);
+  outline: none; /* Default browser outline remove */
+  resize: vertical; /* Textarea vertical e resize allow */
+}
+
+.form-input::placeholder {
+  color: var(--text-muted);
+}
+
+.form-input:focus {
+  /*
+    :focus → User click/tab korলে activate (pseudo-class)
+    Keyboard accessibility er jonno important
+  */
+  border-color: var(--accent-cyan);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+  /* Focus ring — accessibility */
+}
+
+.form-textarea {
+  min-height: 140px;
+}
+
+.contact-form .btn {
+  align-self: flex-start;
+  /* Flex e button shudhu content width nebe */
+}
+
+
+/* ================================================
+   10. FOOTER
+================================================ */
+.footer {
+  text-align: center;
+  padding: var(--space-xl) var(--space-lg);
+  border-top: 1px solid var(--border-color);
+  background: var(--bg-secondary);
+}
+
+.footer p {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  margin-bottom: var(--space-xs);
+}
+
+.footer-sub {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+
+/* ================================================
+   11. ANIMATIONS
+   
+   @keyframes — animation er step by step define
+   Syntax:
+   @keyframes animation-name {
+     from/0%  { starting state }
+     to/100%  { ending state }
+   }
+================================================ */
+
+/* Fade in from top */
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Simple fade in */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Cursor blink */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* Scroll arrow bounce */
+@keyframes bounce-arrow {
+  0%, 100% { transform: rotate(45deg) translateY(0); }
+  50% { transform: rotate(45deg) translateY(6px); }
+}
+
+/* Rotating border */
+@keyframes rotate-border {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Floating particles */
+@keyframes float-particle {
+  0% {
+    transform: translateY(100vh);
+    opacity: 0;
+  }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% {
+    transform: translateY(-100px);
+    opacity: 0;
+  }
+}
+
+/* Scroll-triggered reveal animation */
+/* JS diye .reveal class add korbo — element visible hoলে */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+/* ================================================
+   12. RESPONSIVE DESIGN (Mobile First)
+   
+   @media query — screen size onujayi alag style
+   
+   Common breakpoints:
+   768px  = Tablet
+   480px  = Mobile
+   
+   max-width: 768px → 768px er niche apply hobe
+================================================ */
+
+@media (max-width: 768px) {
+
+  /* Navbar mobile */
+  .nav-links {
+    position: fixed;
+    top: 60px;
+    left: 0;
+    right: 0;
+    background: var(--bg-secondary);
+    flex-direction: column;
+    align-items: center;
+    padding: var(--space-lg);
+    gap: var(--space-md);
+    border-bottom: 1px solid var(--border-color);
+
+    /* Initially hidden */
+    transform: translateY(-120%);
+    opacity: 0;
+    transition: var(--transition);
+    z-index: 999;
+  }
+
+  /* JS diye "open" class add korলে show hobe */
+  .nav-links.open {
+    transform: translateY(0);
+    opacity: 1;
+  }
+
+  .hamburger {
+    display: flex; /* Mobile e show */
+  }
+
+  /* Hero responsive */
+  .hero-buttons {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* About: single column */
+  .about-container {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .about-info {
+    grid-template-columns: 1fr;
+  }
+
+  .section-line {
+    display: none; /* Small screen e hide */
+  }
+
+  section {
+    padding: var(--space-xl) var(--space-md);
+  }
+}
+
+@media (max-width: 480px) {
+  /* Very small screens */
+  .hero-name {
+    font-size: 2rem;
+  }
+
+  .contact-form .btn {
+    align-self: stretch; /* Full width button */
+    text-align: center;
+    justify-content: center;
+  }
+}
+.profile-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;     /* Photo crop হবে না, fit হবে */
+    border-radius: 16px;   /* Rounded corner */
+}
